@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM Fine Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8965A;
+    --gold-light: #D4B07A;
+    --gold-pale: #E8D5B0;
+    --black: #0A0906;
+    --charcoal: #1C1915;
+    --warm-dark: #2A2520;
+    --stone: #8A7E72;
+    --taupe: #C4B8A8;
+    --cream: #F4EDE4;
+    --ivory: #FAF6F0;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* ─── UTILITY ─── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .serif-display { font-family: 'Playfair Display', serif; }
+  .gold { color: var(--gold); }
+  .center { text-align: center; }
+  .upper { letter-spacing: 0.18em; text-transform: uppercase; font-size: 11px; font-weight: 400; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ─── HEADER / NAV ─── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+    transition: background 0.5s, border-color 0.5s;
+    border-bottom: 1px solid transparent;
+  }
+
+  header.scrolled {
+    background: rgba(10,9,6,0.96);
+    border-bottom-color: rgba(184,150,90,0.2);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--gold-light);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-logo span { font-style: italic; color: var(--cream); letter-spacing: 0.08em; font-size: 18px; }
+
+  nav { display: flex; gap: 36px; align-items: center; }
+
+  nav a {
+    color: var(--taupe);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    position: relative;
+    transition: color 0.3s;
+    padding-bottom: 2px;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0.5px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  nav a:hover { color: var(--gold-light); }
+  nav a:hover::after { width: 100%; }
+
+  .nav-icons { display: flex; gap: 22px; align-items: center; }
+  .nav-icon {
+    color: var(--taupe);
+    cursor: pointer;
+    transition: color 0.3s;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+  .nav-icon:hover { color: var(--gold-light); }
+
+  /* ─── MEGA MENU ─── */
+  .nav-item { position: relative; }
+  .mega-menu {
+    position: fixed;
+    top: 76px; left: 0; right: 0;
+    background: rgba(10,9,6,0.98);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(184,150,90,0.2);
+    border-bottom: 1px solid rgba(184,150,90,0.15);
+    padding: 48px;
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .nav-item:hover .mega-menu { display: grid; }
+  .mega-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid rgba(184,150,90,0.25);
+  }
+  .mega-col ul { list-style: none; }
+  .mega-col ul li { margin-bottom: 8px; }
+  .mega-col ul li a {
+    color: var(--stone);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    transition: color 0.3s;
+  }
+  .mega-col ul li a:hover { color: var(--gold-light); }
+  .mega-featured {
+    background: var(--charcoal);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mega-featured img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.5; }
+  .mega-featured-text { position: relative; z-index: 1; }
+  .mega-featured-text p { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .mega-featured-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--cream); line-height: 1.3; }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 80px 80px 100px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1616837874254-8d5aaa63e273?auto=format&fit=crop&w=1800&q=80');
+    background-size: cover;
+    background-position: center 30%;
+    z-index: 0;
+  }
+
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(10,9,6,0.88) 0%, rgba(26,21,16,0.75) 50%, rgba(10,9,6,0.85) 100%),
+      radial-gradient(ellipse at 70% 40%, rgba(184,150,90,0.08) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 480px;
+    height: 480px;
+    z-index: 1;
+  }
+
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 0.5px solid rgba(184,150,90,0.2);
+  }
+  .hr1 { width: 480px; height: 480px; top: 0; left: 0; }
+  .hr2 { width: 360px; height: 360px; top: 60px; left: 60px; border-color: rgba(184,150,90,0.12); }
+  .hr3 { width: 240px; height: 240px; top: 120px; left: 120px; border-color: rgba(184,150,90,0.3); }
+  .hr4 { width: 120px; height: 120px; top: 180px; left: 180px; background: radial-gradient(circle, rgba(184,150,90,0.15) 0%, transparent 70%); border-color: rgba(184,150,90,0.5); }
+
+  .hero-dot {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .hd1 { top: 0; left: 240px; }
+  .hd2 { top: 240px; left: 480px; }
+  .hd3 { top: 480px; left: 240px; }
+  .hd4 { top: 240px; left: 0; }
+
+  .hero-content { position: relative; z-index: 2; max-width: 600px; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 86px);
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--ivory);
+    margin-bottom: 12px;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--stone);
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 40px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 400;
+    font-family: 'Jost', sans-serif;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost {
+    display: inline-block;
+    padding: 14px 40px;
+    border: 0.5px solid rgba(184,150,90,0.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(184,150,90,0.06); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; left: 80px;
+    z-index: 2;
+    display: flex; align-items: center; gap: 14px;
+    opacity: 0; animation: fadeUp 0.9s 1.2s forwards;
+  }
+  .hero-scroll-line {
+    width: 40px; height: 0.5px;
+    background: var(--gold);
+    position: relative; overflow: hidden;
+  }
+  .hero-scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--cream);
+    animation: shimmer 2s 1.5s infinite;
+  }
+  .hero-scroll span {
+    font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--stone);
+  }
+
+  .hero-counter {
+    position: absolute;
+    right: 48px; bottom: 48px;
+    z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--stone);
+    display: flex; gap: 16px;
+  }
+  .hero-counter span { color: var(--gold); font-size: 28px; font-weight: 300; line-height: 1; }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 80px; }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ivory);
+  }
+
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  .divider {
+    width: 40px; height: 0.5px;
+    background: var(--gold);
+    margin: 28px 0;
+  }
+
+  .divider.center { margin: 28px auto; }
+
+  /* ─── FEATURED EDITORIAL ─── */
+  .editorial {
+    background: var(--charcoal);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 75vh;
+  }
+
+  .editorial-image {
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+    background: var(--warm-dark);
+  }
+
+  .editorial-image-placeholder {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #2a2015 0%, #0d0b09 100%);
+  }
+
+  .jewel-svg { width: 240px; height: 240px; opacity: 0.7; }
+
+  .editorial-content {
+    padding: 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .editorial-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--stone);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 400px;
+  }
+
+  /* ─── COLLECTIONS GRID ─── */
+  .collections { background: var(--black); }
+
+  .collections-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+  }
+
+  .collections-header a {
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    text-decoration: none; border-bottom: 0.5px solid var(--gold);
+    padding-bottom: 2px; transition: color 0.3s;
+  }
+  .collections-header a:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2px;
+  }
+
+  .coll-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--warm-dark);
+  }
+
+  .coll-card:nth-child(1) { grid-row: 1 / 3; min-height: 620px; }
+  .coll-card:nth-child(2), .coll-card:nth-child(3),
+  .coll-card:nth-child(4), .coll-card:nth-child(5) { min-height: 300px; }
+
+  .coll-placeholder {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .coll-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,9,6,0.85) 0%, transparent 50%);
+    transition: opacity 0.4s;
+  }
+  .coll-card:hover .coll-overlay { opacity: 0.6; }
+
+  .coll-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px 28px 32px;
+    transform: translateY(4px);
+    transition: transform 0.4s;
+  }
+  .coll-card:hover .coll-info { transform: translateY(0); }
+
+  .coll-info .section-label { margin-bottom: 6px; }
+
+  .coll-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--ivory); line-height: 1.2; margin-bottom: 8px;
+  }
+  .coll-card:nth-child(1) .coll-info h3 { font-size: 42px; }
+
+  .coll-info .coll-link {
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    text-decoration: none; opacity: 0;
+    transition: opacity 0.3s 0.1s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .coll-card:hover .coll-link { opacity: 1; }
+  .coll-link::after { content: '→'; }
+
+  /* ─── EDITORIAL MODULES ─── */
+  .modules { background: var(--black); padding-top: 2px; }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+  }
+
+  .module {
+    background: var(--charcoal);
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.4s;
+  }
+  .module:hover { background: var(--warm-dark); }
+
+  .module-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 400;
+    color: rgba(184,150,90,0.07);
+    line-height: 1;
+    position: absolute;
+    top: 16px; right: 24px;
+    transition: color 0.4s;
+  }
+  .module:hover .module-number { color: rgba(184,150,90,0.12); }
+
+  .module-icon {
+    width: 48px; height: 0.5px;
+    background: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .module h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--ivory); margin-bottom: 14px; line-height: 1.3;
+  }
+
+  .module p {
+    font-size: 14px; color: var(--stone);
+    line-height: 1.8; margin-bottom: 28px;
+  }
+
+  .module-cta {
+    font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px; transition: gap 0.3s;
+  }
+  .module:hover .module-cta { gap: 14px; }
+  .module-cta::after { content: '→'; }
+
+  /* ─── CRAFTSMANSHIP ─── */
+  .craft {
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+    min-height: 60vh;
+  }
+
+  .craft-content {
+    padding: 80px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .craft-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-weight: 300; font-style: italic;
+    color: var(--stone); line-height: 1.75; margin-bottom: 36px;
+  }
+
+  .craft-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px; margin-top: 40px;
+  }
+
+  .craft-stat {}
+  .craft-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 400;
+    color: var(--gold-light); line-height: 1;
+  }
+  .craft-stat-label {
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--stone);
+    margin-top: 8px;
+  }
+
+  .craft-visual {
+    background: var(--warm-dark);
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── SHOP BY CATEGORY ─── */
+  .shop-cat { background: var(--ivory); color: var(--black); }
+
+  .shop-cat .section-label { color: var(--gold); }
+  .shop-cat .section-title { color: var(--charcoal); }
+  .shop-cat .divider { background: var(--gold); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .cat-item {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 16px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    text-decoration: none;
+  }
+  .cat-item:hover { transform: translateY(-4px); }
+
+  .cat-icon {
+    width: 72px; height: 72px;
+    border: 0.5px solid rgba(184,150,90,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .cat-item:hover .cat-icon { border-color: var(--gold); background: rgba(184,150,90,0.06); }
+
+  .cat-icon svg { width: 28px; height: 28px; }
+
+  .cat-label {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--charcoal);
+    text-align: center;
+  }
+
+  /* ─── GIFT OCCASIONS ─── */
+  .occasions { background: var(--black); }
+
+  .occasions-title { text-align: center; margin-bottom: 60px; }
+
+  .occ-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .occ-card {
+    background: var(--charcoal);
+    padding: 48px 36px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .occ-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .occ-card:hover::before { transform: scaleX(1); }
+  .occ-card:hover { background: var(--warm-dark); }
+
+  .occ-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; color: var(--gold);
+    margin-bottom: 20px; line-height: 1;
+  }
+
+  .occ-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--ivory); margin-bottom: 12px;
+  }
+
+  .occ-card p {
+    font-size: 13px; color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* ─── NEWSROOM ─── */
+  .newsroom { background: var(--charcoal); }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .news-card {
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .news-card:hover { transform: translateY(-4px); }
+
+  .news-img {
+    height: 240px;
+    background: var(--warm-dark);
+    margin-bottom: 24px;
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .news-date {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .news-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--ivory); line-height: 1.35; margin-bottom: 12px;
+  }
+
+  .news-card p { font-size: 13px; color: var(--stone); line-height: 1.75; }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--black); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .svc-card {
+    background: var(--charcoal);
+    padding: 48px 40px;
+    border-top: 0.5px solid rgba(184,150,90,0.2);
+    transition: background 0.4s;
+    cursor: pointer;
+  }
+  .svc-card:hover { background: var(--warm-dark); }
+
+  .svc-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 400;
+    color: rgba(184,150,90,0.2);
+    line-height: 1; margin-bottom: 20px;
+    transition: color 0.4s;
+  }
+  .svc-card:hover .svc-number { color: rgba(184,150,90,0.4); }
+
+  .svc-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--ivory); margin-bottom: 12px;
+  }
+
+  .svc-card p { font-size: 13px; color: var(--stone); line-height: 1.8; }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border: 0.5px solid rgba(184,150,90,0.08);
+    border-radius: 50%;
+  }
+  .newsletter::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    border: 0.5px solid rgba(184,150,90,0.05);
+    border-radius: 50%;
+  }
+
+  .newsletter-content { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; font-weight: 400;
+    color: var(--ivory); margin-bottom: 12px; line-height: 1.2;
+  }
+  .newsletter h2 em { font-style: italic; color: var(--gold-light); }
+
+  .newsletter p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic;
+    color: var(--stone); margin-bottom: 40px;
+  }
+
+  .newsletter-form {
+    display: flex; gap: 0;
+    border: 0.5px solid rgba(184,150,90,0.3);
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 16px 24px;
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: var(--stone); }
+
+  .newsletter-form button {
+    background: var(--gold);
+    border: none;
+    padding: 16px 32px;
+    color: var(--black);
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-weight: 400;
+  }
+  .newsletter-form button:hover { background: var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 0.5px solid rgba(184,150,90,0.15);
+    padding: 60px 80px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 0.5px solid rgba(184,150,90,0.1);
+    margin-bottom: 32px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 400;
+    letter-spacing: 0.25em; color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .footer-logo span { font-style: italic; font-size: 22px; color: var(--cream); letter-spacing: 0.08em; }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 16px;
+    color: var(--stone); max-width: 260px;
+    line-height: 1.7;
+  }
+
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 13px; color: var(--stone);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--stone);
+  }
+
+  .footer-social { display: flex; gap: 20px; }
+  .footer-social a {
+    font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--stone);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-social a:hover { color: var(--gold-light); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes shimmer {
+    0%   { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  @keyframes rotate {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to   { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  .hr1 { animation: rotate 30s linear infinite; transform-origin: 240px 240px; }
+  .hr2 { animation: rotate 20s linear infinite reverse; transform-origin: 240px 240px; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .announce {
+    background: var(--gold);
+    color: var(--black);
+    text-align: center;
+    padding: 10px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 400;
+    position: relative; z-index: 1001;
+  }
+
+  /* ─── PRODUCT CARDS ─── */
+  .products { background: var(--black); padding-bottom: 80px; }
+
+  .products-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 48px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .prod-card {
+    cursor: pointer;
+    group: true;
+  }
+
+  .prod-img {
+    background: var(--charcoal);
+    height: 320px;
+    margin-bottom: 20px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.5s;
+  }
+  .prod-card:hover .prod-img { transform: scale(1.02); }
+
+  .prod-badge {
+    position: absolute; top: 16px; left: 16px;
+    font-size: 9px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--gold); color: var(--black);
+    padding: 4px 10px;
+  }
+
+  .prod-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400;
+    color: var(--ivory); margin-bottom: 4px;
+  }
+
+  .prod-material {
+    font-size: 12px; color: var(--stone);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── QUOTE STRIP ─── */
+  .quote-strip {
+    background: var(--gold);
+    padding: 40px 80px;
+    text-align: center;
+  }
+
+  .quote-strip blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--black);
+    line-height: 1.4;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .quote-strip cite {
+    display: block;
+    margin-top: 16px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(10,9,6,0.6);
+    font-style: normal;
+    font-family: 'Jost', sans-serif;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">Complimentary engraving on all fine jewellery — A gift from our Maison to yours</div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="nav-logo">AURUM <span>Fine Jewellery</span></a>
+
+  <nav>
+    <div class="nav-item">
+      <a href="#">Collections</a>
+      <div class="mega-menu">
+        <div class="mega-col">
+          <h4>Jewellery</h4>
+          <ul>
+            <li><a href="#">Necklaces & Pendants</a></li>
+            <li><a href="#">Bracelets</a></li>
+            <li><a href="#">Rings</a></li>
+            <li><a href="#">Earrings</a></li>
+            <li><a href="#">Brooches & Clips</a></li>
+            <li><a href="#">Cufflinks</a></li>
+          </ul>
+        </div>
+        <div class="mega-col">
+          <h4>Signature Lines</h4>
+          <ul>
+            <li><a href="#">The Soleil Collection</a></li>
+            <li><a href="#">Luna Eternelle</a></li>
+            <li><a href="#">Jardin Secret</a></li>
+            <li><a href="#">Florentine Heritage</a></li>
+            <li><a href="#">Brut Naturel</a></li>
+          </ul>
+        </div>
+        <div class="mega-col">
+          <h4>High Jewellery</h4>
+          <ul>
+            <li><a href="#">Classic High Jewellery</a></li>
+            <li><a href="#">One-of-a-kind Pieces</a></li>
+            <li><a href="#">Coloured Stones</a></li>
+            <li><a href="#">Heritage Archive</a></li>
+          </ul>
+        </div>
+        <div class="mega-featured">
+          <div class="mega-featured-text">
+            <p>New Arrival</p>
+            <h3>Luna Eternelle<br>Moonstone Drops</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#">Watches</a>
+    <a href="#">High Jewellery</a>
+    <div class="nav-item">
+      <a href="#">Gifting</a>
+      <div class="mega-menu" style="grid-template-columns: repeat(3,1fr);">
+        <div class="mega-col">
+          <h4>By Occasion</h4>
+          <ul>
+            <li><a href="#">Birthday</a></li>
+            <li><a href="#">Engagement</a></li>
+            <li><a href="#">Anniversary</a></li>
+            <li><a href="#">New Arrival</a></li>
+          </ul>
+        </div>
+        <div class="mega-col">
+          <h4>By Value</h4>
+          <ul>
+            <li><a href="#">Under ₹50,000</a></li>
+            <li><a href="#">₹50,000 – ₹2L</a></li>
+            <li><a href="#">₹2L – ₹10L</a></li>
+            <li><a href="#">Above ₹10L</a></li>
+          </ul>
+        </div>
+        <div class="mega-featured">
+          <div class="mega-featured-text">
+            <p>Gift Service</p>
+            <h3>Signature Wrapping &amp; Personal Engraving</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#">The Maison</a>
+  </nav>
+
+  <div class="nav-icons">
+    <a href="#" class="nav-icon">Search</a>
+    <a href="#" class="nav-icon">Boutique</a>
+    <a href="#" class="nav-icon">Account</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-ornament">
+    <div class="hero-ring hr1"></div>
+    <div class="hero-ring hr2"></div>
+    <div class="hero-ring hr3"></div>
+    <div class="hero-ring hr4"></div>
+    <div class="hero-dot hd1"></div>
+    <div class="hero-dot hd2"></div>
+    <div class="hero-dot hd3"></div>
+    <div class="hero-dot hd4"></div>
+    <!-- Central jewel SVG -->
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"
+      style="position:absolute;top:140px;left:140px;width:200px;height:200px;opacity:0.6;">
+      <polygon points="100,10 190,55 190,145 100,190 10,145 10,55" stroke="#B8965A" stroke-width="0.5" fill="none"/>
+      <polygon points="100,30 170,65 170,135 100,170 30,135 30,65" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.04)"/>
+      <polygon points="100,50 150,75 150,125 100,150 50,125 50,75" stroke="#B8965A" stroke-width="0.3" fill="rgba(184,150,90,0.06)"/>
+      <line x1="100" y1="10" x2="100" y2="190" stroke="#B8965A" stroke-width="0.3" opacity="0.3"/>
+      <line x1="10" y1="55" x2="190" y2="145" stroke="#B8965A" stroke-width="0.3" opacity="0.3"/>
+      <line x1="10" y1="145" x2="190" y2="55" stroke="#B8965A" stroke-width="0.3" opacity="0.3"/>
+      <circle cx="100" cy="100" r="20" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.1)"/>
+      <circle cx="100" cy="100" r="6" fill="#B8965A" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">New Collection — Spring 2026</p>
+    <h1 class="hero-title">Where <em>Light</em><br>Becomes<br>Eternal</h1>
+    <p class="hero-subtitle">Crafted for those who carry beauty<br>as a second skin</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Explore the Collection</a>
+      <a href="#" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll to discover</span>
+  </div>
+
+  <div class="hero-counter">
+    <div><span>1906</span><br>Est. in India</div>
+    <div style="width:0.5px;background:rgba(184,150,90,0.2);margin:0 8px;"></div>
+    <div><span>4</span><br>Generations</div>
+    <div style="width:0.5px;background:rgba(184,150,90,0.2);margin:0 8px;"></div>
+    <div><span>∞</span><br>Craftsmanship</div>
+  </div>
+</section>
+
+<!-- EDITORIAL HERO MODULE -->
+<div class="editorial reveal">
+  <div class="editorial-image">
+    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85" alt="Pearl necklace in gift box" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(10,9,6,0.15),transparent);"></div>
+  </div>
+  <div class="editorial-content">
+    <span class="section-label">The Maison's Vision</span>
+    <h2 class="section-title" style="font-size:clamp(36px,4vw,56px);">Luna Eternelle</h2>
+    <div class="divider"></div>
+    <p>"Each piece in the Luna Eternelle collection is born from the interplay of moonlight and obsidian — a meditation on the beauty that lives in darkness and in light alike."</p>
+    <a href="#" class="btn-ghost" style="align-self:flex-start;">Discover the Collection</a>
+  </div>
+</div>
+
+<!-- COLLECTIONS GRID -->
+<section class="collections reveal">
+  <div class="collections-header">
+    <div>
+      <span class="section-label">Our Collections</span>
+      <h2 class="section-title">Fine Jewellery,<br><em>Precisely Yours</em></h2>
+    </div>
+    <a href="#">View all collections</a>
+  </div>
+
+  <div class="collections-grid">
+    <!-- Large card -->
+    <div class="coll-card">
+      <div class="coll-placeholder" style="background:radial-gradient(ellipse at 40% 60%,#2a1f10 0%,#0d0b09 100%);">
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+          <ellipse cx="80" cy="80" rx="60" ry="60" stroke="#B8965A" stroke-width="0.5" opacity="0.4"/>
+          <ellipse cx="80" cy="80" rx="40" ry="40" stroke="#B8965A" stroke-width="0.5" opacity="0.6"/>
+          <ellipse cx="80" cy="80" rx="20" ry="20" fill="rgba(184,150,90,0.15)" stroke="#B8965A" stroke-width="0.5"/>
+          <ellipse cx="80" cy="80" rx="8" ry="8" fill="#B8965A" opacity="0.7"/>
+          <line x1="80" y1="20" x2="80" y2="140" stroke="#B8965A" stroke-width="0.3" opacity="0.3"/>
+          <line x1="20" y1="80" x2="140" y2="80" stroke="#B8965A" stroke-width="0.3" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <span class="section-label">Signature</span>
+        <h3>Soleil<br>Collection</h3>
+        <a href="#" class="coll-link">Explore</a>
+      </div>
+    </div>
+
+    <div class="coll-card">
+      <div class="coll-placeholder" style="background:radial-gradient(ellipse at 60% 40%,#1a1510 0%,#0a0906 100%);">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.05)"/>
+          <circle cx="50" cy="50" r="15" fill="#B8965A" opacity="0.3"/>
+          <circle cx="50" cy="50" r="6" fill="#D4B07A" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <span class="section-label">Heritage</span>
+        <h3>Florentine<br>Heritage</h3>
+        <a href="#" class="coll-link">Explore</a>
+      </div>
+    </div>
+
+    <div class="coll-card">
+      <div class="coll-placeholder" style="background:radial-gradient(ellipse at 50% 60%,#15120e 0%,#0a0906 100%);">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <rect x="20" y="20" width="60" height="60" rx="2" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.04)"/>
+          <rect x="35" y="35" width="30" height="30" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.08)"/>
+          <circle cx="50" cy="50" r="8" fill="#B8965A" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <span class="section-label">Bridal</span>
+        <h3>Eternal<br>Promise</h3>
+        <a href="#" class="coll-link">Explore</a>
+      </div>
+    </div>
+
+    <div class="coll-card">
+      <div class="coll-placeholder" style="background:radial-gradient(ellipse at 30% 50%,#181310 0%,#0a0906 100%);">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <path d="M50 10 L90 50 L50 90 L10 50 Z" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.04)"/>
+          <path d="M50 25 L75 50 L50 75 L25 50 Z" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.08)"/>
+          <circle cx="50" cy="50" r="7" fill="#B8965A" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <span class="section-label">Limited</span>
+        <h3>Jardin<br>Secret</h3>
+        <a href="#" class="coll-link">Explore</a>
+      </div>
+    </div>
+
+    <div class="coll-card">
+      <div class="coll-placeholder" style="background:radial-gradient(ellipse at 70% 30%,#1a1810 0%,#0a0906 100%);">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="38" stroke="#B8965A" stroke-width="0.4" fill="none"/>
+          <circle cx="50" cy="50" r="24" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.04)"/>
+          <circle cx="50" cy="50" r="10" fill="#B8965A" opacity="0.4"/>
+          <circle cx="50" cy="12" r="3" fill="#B8965A" opacity="0.6"/>
+          <circle cx="88" cy="50" r="3" fill="#B8965A" opacity="0.6"/>
+          <circle cx="50" cy="88" r="3" fill="#B8965A" opacity="0.6"/>
+          <circle cx="12" cy="50" r="3" fill="#B8965A" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <span class="section-label">High Jewellery</span>
+        <h3>Luna<br>Eternelle</h3>
+        <a href="#" class="coll-link">Explore</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL MODULES -->
+<section class="modules reveal">
+  <div class="module-grid">
+    <div class="module">
+      <div class="module-number">01</div>
+      <div class="module-icon"></div>
+      <h3>The Art of Savoir-Faire</h3>
+      <p>Every AURUM piece passes through the hands of at least twelve master craftspeople across four ateliers. No step is hastened; no detail is overlooked.</p>
+      <a href="#" class="module-cta">Our Craft</a>
+    </div>
+    <div class="module">
+      <div class="module-number">02</div>
+      <div class="module-icon"></div>
+      <h3>Stones of Extraordinary Origin</h3>
+      <p>We trace each gemstone to its source — from the sapphire mines of Kashmir to the emerald fields of Colombia. Provenance is not a promise. It is a practice.</p>
+      <a href="#" class="module-cta">Stone Expertise</a>
+    </div>
+    <div class="module">
+      <div class="module-number">03</div>
+      <div class="module-icon"></div>
+      <h3>Bespoke &amp; Private Orders</h3>
+      <p>For those who seek the singular, AURUM offers a fully confidential bespoke service — from initial sketch to the final setting, guided by your vision alone.</p>
+      <a href="#" class="module-cta">Enquire Privately</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE STRIP -->
+<div class="quote-strip reveal">
+  <blockquote>
+    "Beauty at its most distilled is not decoration — it is devotion cast in gold."
+    <cite>— House of AURUM, est. 1961</cite>
+  </blockquote>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products reveal">
+  <div class="products-header">
+    <div>
+      <span class="section-label">New Arrivals</span>
+      <h2 class="section-title">Recent <em>Creations</em></h2>
+    </div>
+    <a href="#" class="btn-ghost" style="font-size:11px;padding:12px 28px;">View All</a>
+  </div>
+
+  <div class="products-grid">
+    <div class="prod-card">
+      <div class="prod-img">
+        <div class="prod-badge">New</div>
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <ellipse cx="50" cy="50" rx="35" ry="35" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.06)"/>
+          <ellipse cx="50" cy="50" rx="18" ry="18" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.1)"/>
+          <ellipse cx="50" cy="50" rx="7" ry="7" fill="#B8965A" opacity="0.7"/>
+          <ellipse cx="50" cy="15" rx="3" ry="3" fill="#D4B07A" opacity="0.5"/>
+          <ellipse cx="85" cy="50" rx="3" ry="3" fill="#D4B07A" opacity="0.5"/>
+          <ellipse cx="50" cy="85" rx="3" ry="3" fill="#D4B07A" opacity="0.5"/>
+          <ellipse cx="15" cy="50" rx="3" ry="3" fill="#D4B07A" opacity="0.5"/>
+        </svg>
+      </div>
+      <p class="prod-material">18k Rose Gold &amp; Ruby</p>
+      <h3 class="prod-name">Soleil Pendant Drop</h3>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#1c1915;">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <rect x="20" y="30" width="60" height="40" rx="2" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.04)"/>
+          <rect x="30" y="38" width="40" height="24" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.08)"/>
+          <circle cx="50" cy="50" r="8" fill="#B8965A" opacity="0.5"/>
+          <line x1="50" y1="20" x2="50" y2="30" stroke="#B8965A" stroke-width="0.5"/>
+          <circle cx="50" cy="18" r="3" fill="#D4B07A" opacity="0.6"/>
+        </svg>
+      </div>
+      <p class="prod-material">Platinum &amp; Kashmir Sapphire</p>
+      <h3 class="prod-name">Luna Ring, Solitaire</h3>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#1a1813;">
+        <div class="prod-badge" style="background:transparent;border:0.5px solid var(--gold);color:var(--gold);">Limited</div>
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <path d="M60 10 Q80 40 110 60 Q80 80 60 110 Q40 80 10 60 Q40 40 60 10Z" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.04)"/>
+          <circle cx="60" cy="60" r="16" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.1)"/>
+          <circle cx="60" cy="60" r="7" fill="#B8965A" opacity="0.7"/>
+        </svg>
+      </div>
+      <p class="prod-material">22k Gold &amp; Polki Diamond</p>
+      <h3 class="prod-name">Florentine Bangle, Pair</h3>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#171512;">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+          <polygon points="50,5 95,27 95,73 50,95 5,73 5,27" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.04)"/>
+          <polygon points="50,20 80,36 80,64 50,80 20,64 20,36" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.06)"/>
+          <polygon points="50,35 65,44 65,56 50,65 35,56 35,44" fill="#B8965A" opacity="0.4"/>
+          <circle cx="50" cy="50" r="5" fill="#D4B07A" opacity="0.9"/>
+        </svg>
+      </div>
+      <p class="prod-material">White Gold &amp; Colombian Emerald</p>
+      <h3 class="prod-name">Jardin Earrings, Drop</h3>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFTSMANSHIP -->
+<div class="craft reveal">
+  <div class="craft-content">
+    <span class="section-label">Savoir-Faire</span>
+    <h2 class="section-title">An Atelier<br><em>Without Equal</em></h2>
+    <div class="divider"></div>
+    <p>"The hand remembers what the machine cannot learn. At AURUM, every bezel is set by a craftsperson who has spent a lifetime learning to see in gold."</p>
+    <a href="#" class="btn-ghost" style="align-self:flex-start;margin-bottom:0;">Visit Our Atelier</a>
+    <div class="craft-stats">
+      <div class="craft-stat">
+        <div class="craft-stat-num">63</div>
+        <div class="craft-stat-label">Years of mastery</div>
+      </div>
+      <div class="craft-stat">
+        <div class="craft-stat-num">12</div>
+        <div class="craft-stat-label">Artisans per piece</div>
+      </div>
+      <div class="craft-stat">
+        <div class="craft-stat-num">800+</div>
+        <div class="craft-stat-label">Hours in high jewellery</div>
+      </div>
+      <div class="craft-stat">
+        <div class="craft-stat-num">4</div>
+        <div class="craft-stat-label">Family generations</div>
+      </div>
+    </div>
+  </div>
+  <div class="craft-visual">
+    <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer diamond pattern -->
+      <polygon points="150,10 290,80 290,220 150,290 10,220 10,80" stroke="#B8965A" stroke-width="0.5" fill="none" opacity="0.3"/>
+      <polygon points="150,30 270,90 270,210 150,270 30,210 30,90" stroke="#B8965A" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <polygon points="150,60 245,108 245,192 150,240 55,192 55,108" stroke="#B8965A" stroke-width="0.5" fill="rgba(184,150,90,0.03)" opacity="0.6"/>
+      <!-- Inner rings -->
+      <circle cx="150" cy="150" r="80" stroke="#B8965A" stroke-width="0.4" fill="none" opacity="0.3"/>
+      <circle cx="150" cy="150" r="55" stroke="#B8965A" stroke-width="0.4" fill="none" opacity="0.5"/>
+      <circle cx="150" cy="150" r="30" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.06)"/>
+      <!-- Facet lines -->
+      <line x1="150" y1="10" x2="150" y2="290" stroke="#B8965A" stroke-width="0.3" opacity="0.15"/>
+      <line x1="10" y1="80" x2="290" y2="220" stroke="#B8965A" stroke-width="0.3" opacity="0.15"/>
+      <line x1="10" y1="220" x2="290" y2="80" stroke="#B8965A" stroke-width="0.3" opacity="0.15"/>
+      <!-- Center gem -->
+      <circle cx="150" cy="150" r="16" fill="#B8965A" opacity="0.5"/>
+      <circle cx="150" cy="150" r="8" fill="#D4B07A" opacity="0.9"/>
+      <circle cx="150" cy="150" r="3" fill="#FAF6F0"/>
+      <!-- Vertices -->
+      <circle cx="150" cy="10" r="4" fill="#B8965A" opacity="0.7"/>
+      <circle cx="290" cy="80" r="4" fill="#B8965A" opacity="0.7"/>
+      <circle cx="290" cy="220" r="4" fill="#B8965A" opacity="0.7"/>
+      <circle cx="150" cy="290" r="4" fill="#B8965A" opacity="0.7"/>
+      <circle cx="10" cy="220" r="4" fill="#B8965A" opacity="0.7"/>
+      <circle cx="10" cy="80" r="4" fill="#B8965A" opacity="0.7"/>
+    </svg>
+  </div>
+</div>
+
+<!-- SHOP BY CATEGORY -->
+<section class="shop-cat reveal">
+  <div class="center">
+    <span class="section-label">Explore by Category</span>
+    <h2 class="section-title" style="color:var(--charcoal);">Find Your <em style="color:var(--gold);">Perfect Piece</em></h2>
+    <div class="divider center"></div>
+  </div>
+
+  <div class="cat-grid">
+    <a href="#" class="cat-item">
+      <div class="cat-icon">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#B8965A" stroke-width="1">
+          <circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="4" fill="#B8965A" opacity="0.3"/>
+          <line x1="14" y1="4" x2="14" y2="1"/>
+        </svg>
+      </div>
+      <span class="cat-label" style="color:var(--charcoal);">Necklaces</span>
+    </a>
+    <a href="#" class="cat-item">
+      <div class="cat-icon">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#B8965A" stroke-width="1">
+          <path d="M4 14 Q14 4 24 14 Q14 24 4 14Z"/>
+          <circle cx="14" cy="14" r="3" fill="#B8965A" opacity="0.5"/>
+        </svg>
+      </div>
+      <span class="cat-label" style="color:var(--charcoal);">Bracelets</span>
+    </a>
+    <a href="#" class="cat-item">
+      <div class="cat-icon">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#B8965A" stroke-width="1">
+          <circle cx="14" cy="14" r="8"/>
+          <circle cx="14" cy="14" r="4" stroke-width="0.5"/>
+          <circle cx="14" cy="6" r="2" fill="#B8965A" opacity="0.6"/>
+        </svg>
+      </div>
+      <span class="cat-label" style="color:var(--charcoal);">Rings</span>
+    </a>
+    <a href="#" class="cat-item">
+      <div class="cat-icon">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#B8965A" stroke-width="1">
+          <polygon points="14,4 24,10 24,18 14,24 4,18 4,10"/>
+          <circle cx="14" cy="14" r="3" fill="#B8965A" opacity="0.4"/>
+        </svg>
+      </div>
+      <span class="cat-label" style="color:var(--charcoal);">Earrings</span>
+    </a>
+    <a href="#" class="cat-item">
+      <div class="cat-icon">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#B8965A" stroke-width="1">
+          <rect x="6" y="10" width="16" height="10" rx="1"/>
+          <line x1="14" y1="4" x2="14" y2="10"/>
+          <circle cx="14" cy="15" r="2.5" fill="#B8965A" opacity="0.5"/>
+        </svg>
+      </div>
+      <span class="cat-label" style="color:var(--charcoal);">Brooches</span>
+    </a>
+    <a href="#" class="cat-item">
+      <div class="cat-icon">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#B8965A" stroke-width="1">
+          <circle cx="14" cy="14" r="10"/>
+          <line x1="4" y1="14" x2="24" y2="14" stroke-width="0.5" opacity="0.5"/>
+          <line x1="14" y1="4" x2="14" y2="24" stroke-width="0.5" opacity="0.5"/>
+          <circle cx="14" cy="14" r="4" fill="#B8965A" opacity="0.3"/>
+        </svg>
+      </div>
+      <span class="cat-label" style="color:var(--charcoal);">Watches</span>
+    </a>
+    <a href="#" class="cat-item">
+      <div class="cat-icon">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#B8965A" stroke-width="1">
+          <path d="M8 8 L14 4 L20 8 L20 20 L14 24 L8 20 Z"/>
+          <circle cx="14" cy="14" r="4" fill="#B8965A" opacity="0.3"/>
+        </svg>
+      </div>
+      <span class="cat-label" style="color:var(--charcoal);">Cufflinks</span>
+    </a>
+  </div>
+</section>
+
+<!-- GIFT OCCASIONS -->
+<section class="occasions reveal">
+  <div class="occasions-title">
+    <span class="section-label">Gift Inspiration</span>
+    <h2 class="section-title">For Every <em>Cherished Moment</em></h2>
+  </div>
+
+  <div class="occ-grid">
+    <div class="occ-card">
+      <div class="occ-icon">✦</div>
+      <h3>A Loving Engagement</h3>
+      <p>Begin forever with a ring that speaks before words can.</p>
+    </div>
+    <div class="occ-card">
+      <div class="occ-icon">◈</div>
+      <h3>Wedding Anniversary</h3>
+      <p>Honour the years passed and the years yet to unfold together.</p>
+    </div>
+    <div class="occ-card">
+      <div class="occ-icon">✧</div>
+      <h3>A Joyful Birthday</h3>
+      <p>Gift something as luminous as the person who wears it.</p>
+    </div>
+    <div class="occ-card">
+      <div class="occ-icon">◇</div>
+      <h3>Celebrating a Birth</h3>
+      <p>Welcome a new life with a piece that will outlast generations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSROOM -->
+<section class="newsroom reveal">
+  <span class="section-label">Newsroom</span>
+  <h2 class="section-title">The World of <em>AURUM</em></h2>
+
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-img">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="50" stroke="#B8965A" stroke-width="0.5" opacity="0.3"/>
+          <polygon points="60,10 110,40 110,80 60,110 10,80 10,40" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.05)"/>
+          <circle cx="60" cy="60" r="16" fill="#B8965A" opacity="0.3"/>
+          <circle cx="60" cy="60" r="6" fill="#D4B07A" opacity="0.8"/>
+        </svg>
+      </div>
+      <p class="news-date">April 2026</p>
+      <h3>AURUM unveils the Luna Eternelle at India Design Week, Mumbai</h3>
+      <p>A meditation on moonlight and obsidian, the collection drew comparisons to India's finest jewellery traditions while charting a deeply contemporary path.</p>
+    </div>
+
+    <div class="news-card">
+      <div class="news-img" style="background:#1a1714;">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <rect x="20" y="20" width="80" height="80" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.03)"/>
+          <rect x="35" y="35" width="50" height="50" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.06)"/>
+          <circle cx="60" cy="60" r="15" fill="#B8965A" opacity="0.25"/>
+          <circle cx="60" cy="60" r="5" fill="#D4B07A" opacity="0.9"/>
+        </svg>
+      </div>
+      <p class="news-date">March 2026</p>
+      <h3>The Heritage Archive: Three generations of masterwork, now on display</h3>
+      <p>Our Hyderabad boutique opens a permanent exhibition of over 80 archived pieces spanning the years 1961 to 2010.</p>
+    </div>
+
+    <div class="news-card">
+      <div class="news-img" style="background:#191613;">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <path d="M60 10 L110 60 L60 110 L10 60 Z" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.04)"/>
+          <path d="M60 30 L90 60 L60 90 L30 60 Z" stroke="#B8965A" stroke-width="0.4" fill="rgba(184,150,90,0.08)"/>
+          <circle cx="60" cy="60" r="10" fill="#B8965A" opacity="0.4"/>
+          <circle cx="60" cy="60" r="4" fill="#D4B07A" opacity="0.9"/>
+        </svg>
+      </div>
+      <p class="news-date">February 2026</p>
+      <h3>In conversation with our master setter, Ramachandran — 40 years of silence and gold</h3>
+      <p>We sit with the artisan who has set more than 12,000 stones in a career built on patience, precision, and poetry.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal">
+  <span class="section-label">Our Services</span>
+  <h2 class="section-title">Beyond the <em>Purchase</em></h2>
+
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-number">I</div>
+      <h3>Jewellery Care &amp; Restoration</h3>
+      <p>Every AURUM piece carries a lifetime relationship. Our ateliers offer cleaning, polishing, stone replacement, and full restoration — at no judgement, only care.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-number">II</div>
+      <h3>Bespoke Engraving</h3>
+      <p>Transform a jewel into a message. Our engravers work in over nine scripts, from Devanagari to Georgian — the words you choose, rendered in permanence.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-number">III</div>
+      <h3>Private Boutique Appointments</h3>
+      <p>Some conversations are too precious for a showroom. Request a private viewing at our Hyderabad atelier, with discretion and unhurried time as our gift to you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter reveal">
+  <div class="newsletter-content">
+    <span class="section-label">Stay Connected</span>
+    <h2>Enter the World<br>of <em>AURUM</em></h2>
+    <p>Collections, atelier stories, private events — delivered with the same quiet care as everything we make.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Your email address">
+      <button>Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">AURUM <span>Fine Jewellery</span></div>
+      <p class="footer-tagline">"Where light becomes eternal — crafted in India, coveted by the world."</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">High Jewellery</a></li>
+        <li><a href="#">Soleil Collection</a></li>
+        <li><a href="#">Luna Eternelle</a></li>
+        <li><a href="#">Bridal &amp; Engagement</a></li>
+        <li><a href="#">Watches</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>The Maison</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Savoir-Faire</a></li>
+        <li><a href="#">Stones Expertise</a></li>
+        <li><a href="#">Newsroom</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Find a Boutique</a></li>
+        <li><a href="#">Book Appointment</a></li>
+        <li><a href="#">Jewellery Care</a></li>
+        <li><a href="#">Bespoke Orders</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© AURUM Fine Jewellery 2026 · Privacy Policy · Conditions of Sale</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">YouTube</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
